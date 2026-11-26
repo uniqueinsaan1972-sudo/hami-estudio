@@ -120,7 +120,7 @@ export default function PerspectiveTunnelHero({ items, eyebrow = "Portfolio", ti
   }
 
   return (
-    <div ref={outer} className="dark relative h-[300svh] w-full bg-[#0e0e0e] md:h-[340svh]">
+    <div ref={outer} className="dark relative h-[300svh] w-full bg-[#080808] md:h-[340svh]">
       <div className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden text-white" style={{ perspective: stage.isMobile ? "900px" : "1200px", transformStyle: "preserve-3d" }}>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.09)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_55%,transparent_100%)]" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.07)_0%,transparent_70%)]" />

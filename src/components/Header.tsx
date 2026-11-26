@@ -1,4 +1,4 @@
-import { MARK } from "../data/hero";
+import { LogoMark } from "./LogoMark";
 import { useEffect, useState } from "react";
 import { Link, useRoute } from "../lib/router";
 import { NAV } from "../data/site";
@@ -6,7 +6,7 @@ import { NAV } from "../data/site";
 export function Logo() {
   return (
     <span className="logo">
-      <img src={MARK.src} width={MARK.width} height={MARK.height} alt="" className="logo__mark" />
+      <LogoMark className="logo__mark" />
       <span className="logo__text">HAMI ESTUDIO</span>
     </span>
   );
