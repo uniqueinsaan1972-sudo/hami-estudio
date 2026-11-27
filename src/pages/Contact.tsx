@@ -1,76 +1,39 @@
-import { useRef, useState, type FormEvent, type InputHTMLAttributes } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useReveals } from "../lib/hooks";
 import { useSeo } from "../lib/seo";
 import { SITE, waLink } from "../data/site";
 import { WaIcon } from "../components/WhatsAppButton";
 import { services } from "../data/services";
 
-type Status = "idle" | "sending" | "success" | "error";
 type Errors = Partial<Record<string, string>>;
-
-const REQUIRED = ["name", "email", "phone", "projectType", "location", "message"] as const;
-const LABELS: Record<string, string> = {
-  name: "Full name",
-  email: "Email",
-  phone: "Phone number",
-  projectType: "Project type",
-  location: "Location",
-  message: "Message",
-};
+const REQUIRED: [string, string][] = [["name", "Your name"], ["projectType", "Type of work"], ["location", "Place"], ["message", "Message"]];
 
 export default function Contact() {
   const ref = useRef<HTMLElement>(null);
   useReveals(ref);
-  useSeo("Contact", "Contact HAMI ESTUDIO by phone, WhatsApp, email or the project inquiry form. Serving Lahore, Islamabad and Gujrat.");
-  const [status, setStatus] = useState<Status>("idle");
+  useSeo("Contact", "Contact HAMI ESTUDIO by phone, WhatsApp, email or send your project details on WhatsApp.");
   const [errors, setErrors] = useState<Errors>({});
-  const [serverMsg, setServerMsg] = useState("");
+  const [wa, setWa] = useState("");
 
-  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    const d = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
     const errs: Errors = {};
-    for (const k of REQUIRED) if (!data[k]?.trim()) errs[k] = `${LABELS[k]} is required.`;
-    if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errs.email = "Enter a valid email address.";
-    if (data.phone && data.phone.replace(/\D/g, "").length < 7) errs.phone = "Enter a valid phone number.";
+    for (const [k, label] of REQUIRED) if (!d[k]?.trim()) errs[k] = `${label} is required.`;
     setErrors(errs);
     if (Object.keys(errs).length) {
       (form.querySelector(`[name="${Object.keys(errs)[0]}"]`) as HTMLElement | null)?.focus();
       return;
     }
-    setStatus("sending");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      const json = (await res.json().catch(() => ({}))) as { error?: string; fields?: Errors };
-      if (!res.ok) {
-        if (json.fields) setErrors(json.fields);
-        setServerMsg(json.error ?? `The inquiry service did not respond correctly (error ${res.status}).`);
-        setStatus("error");
-        return;
-      }
-      form.reset();
-      setStatus("success");
-    } catch {
-      setServerMsg("Network error. Please check your connection.");
-      setStatus("error");
-    }
+    const text = `Hello HAMI ESTUDIO, I would like to discuss a project.\n\nName: ${d.name.trim()}\nType of work: ${d.projectType}\nPlace: ${d.location.trim()}\nMessage: ${d.message.trim()}`.slice(0, 1500);
+    const url = waLink(text);
+    setWa(url);
+    form.reset();
+    if (!window.open(url, "_blank", "noopener")) window.location.href = url;
   }
 
-  const field = (name: string, label: string, props: InputHTMLAttributes<HTMLInputElement> = {}, optional = false) => (
-    <div className="field">
-      <label htmlFor={name}>
-        {label}
-        {optional && <span> (optional)</span>}
-      </label>
-      <input id={name} name={name} aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `${name}-e` : undefined} {...props} />
-      {errors[name] && <p className="field__err" id={`${name}-e`}>{errors[name]}</p>}
-    </div>
-  );
+  const err = (k: string) => errors[k] && <p className="field__err" id={`${k}-e`}>{errors[k]}</p>;
 
   return (
     <main ref={ref} className="page-top">
@@ -93,44 +56,33 @@ export default function Contact() {
           </div>
 
           <form className="form" onSubmit={onSubmit} noValidate data-reveal>
-            {status === "success" ? (
-              <div className="form__ok" role="status">
-                <h2 className="h3">Thank you — your inquiry has been sent.</h2>
-                <p>We will contact you shortly.</p>
-                <button type="button" className="btn btn--dark" onClick={() => setStatus("idle")}>SEND ANOTHER</button>
-              </div>
-            ) : (
-              <>
-                {field("name", "Full name", { autoComplete: "name", required: true })}
-                {field("email", "Email", { type: "email", autoComplete: "email", required: true, inputMode: "email" })}
-                {field("phone", "Phone number", { type: "tel", autoComplete: "tel", required: true, inputMode: "tel" })}
-                <div className="field">
-                  <label htmlFor="projectType">Project type</label>
-                  <select id="projectType" name="projectType" defaultValue="" required aria-invalid={!!errors.projectType}>
-                    <option value="" disabled>Select…</option>
-                    {services.map((s) => <option key={s.slug}>{s.title}</option>)}
-                    <option>Other</option>
-                  </select>
-                  {errors.projectType && <p className="field__err">{errors.projectType}</p>}
-                </div>
-                {field("location", "Project location", { autoComplete: "address-level2", required: true })}
-                {field("area", "Estimated project area", { placeholder: "e.g. 10 marla / 2,500 sq ft" }, true)}
-                <div className="field">
-                  <label htmlFor="message">Message</label>
-                  <textarea id="message" name="message" rows={5} required aria-invalid={!!errors.message} />
-                  {errors.message && <p className="field__err">{errors.message}</p>}
-                </div>
-                <input className="hp" type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-                <button className="btn btn--dark btn--full" type="submit" disabled={status === "sending"}>
-                  {status === "sending" ? "SENDING…" : "SEND INQUIRY"}
-                </button>
-                {status === "error" && (
-                  <p className="field__err" role="alert">
-                    {serverMsg} You can also <a href={waLink()}>message us on WhatsApp</a> or email {SITE.email}.
-                  </p>
-                )}
-              </>
-            )}
+            <div className="field">
+              <label htmlFor="name">Your name</label>
+              <input id="name" name="name" autoComplete="name" aria-invalid={!!errors.name} />
+              {err("name")}
+            </div>
+            <div className="field">
+              <label htmlFor="projectType">Type of work</label>
+              <select id="projectType" name="projectType" defaultValue="" aria-invalid={!!errors.projectType}>
+                <option value="" disabled>Select…</option>
+                {services.map((s) => <option key={s.slug}>{s.title}</option>)}
+                <option>Other</option>
+              </select>
+              {err("projectType")}
+            </div>
+            <div className="field">
+              <label htmlFor="location">Place</label>
+              <input id="location" name="location" autoComplete="address-level2" placeholder="City or area" aria-invalid={!!errors.location} />
+              {err("location")}
+            </div>
+            <div className="field">
+              <label htmlFor="message">Message</label>
+              <textarea id="message" name="message" rows={4} aria-invalid={!!errors.message} />
+              {err("message")}
+            </div>
+            <button className="btn btn--wa btn--full" type="submit"><WaIcon size={18} /> SEND INQUIRY</button>
+            <p className="form__note">This opens WhatsApp with your message ready. Just press Send.</p>
+            {wa && <p className="form__note" role="status">WhatsApp did not open? <a href={wa} target="_blank" rel="noopener noreferrer">Tap here</a>.</p>}
           </form>
         </div>
       </section>

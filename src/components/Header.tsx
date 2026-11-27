@@ -19,11 +19,11 @@ export function Header({ overHero }: { overHero: boolean }) {
 
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 40);
+    const on = () => setScrolled(window.scrollY > (overHero ? window.innerHeight * 0.7 : 24));
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
-  }, []);
+  }, [overHero]);
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
     const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);

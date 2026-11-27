@@ -25,14 +25,13 @@ Full intro plays once per browser session on `/` (skippable, disabled for reduce
 
 ## Publishing (Vercel)
 1. Push this folder to a GitHub repo and import it in Vercel (Framework: Vite). Every push redeploys automatically.
-2. Contact form: set `RESEND_API_KEY` and `CONTACT_TO_EMAIL` in Vercel > Settings > Environment Variables, then redeploy.
-3. Open the Vercel URL on a phone and test: intro, hero, menu, services, projects, contact form, WhatsApp button.
+2. The contact form needs no setup: it opens WhatsApp (number in `src/data/site.ts`) with the visitor's message ready to send.
+3. Open the Vercel URL on a phone and test the intro, hero, map, menu, services, projects and contact form.
 
 ## Fonts
-- Interface font: Urbanist. Editorial serif: Cormorant Garamond.
-- Hero headline uses the CSS variable `--display` = `"Blenderberg", "Bodoni Moda", ...`. **Blenderberg Regular is not in the project**, so Bodoni Moda is the temporary fallback.
-  To use Blenderberg: put the licensed file at `public/fonts/blenderberg-regular.woff2` and add to `src/styles/hami.css`:
-  `@font-face { font-family:"Blenderberg"; src:url("/fonts/blenderberg-regular.woff2") format("woff2"); font-display:swap; }`
+- Client font pair: **Argent** (headings, numbers, highlighted words) + **Source Sans** (everything else).
+- Argent is a commercial font, so **Source Serif 4** is the fallback loaded from Google Fonts; Source Sans 3 is the current name of Source Sans Pro.
+- To use real Argent: put the licensed `argent-regular.woff2` (and optional italic) in `public/fonts/` and replace the `@font-face` for "Argent" at the top of `src/styles/hami.css` with `src:url("/fonts/argent-regular.woff2") format("woff2")`.
 
 ## Logo
 `src/components/LogoMark.tsx` is the vector symbol rebuilt from the construction sheet (9:12). Static copies: `public/logo-mark.svg` (white) and `public/logo-mark-black.svg`. Replace the path in `LogoMark.tsx` if the official master SVG is supplied.

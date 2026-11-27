@@ -3,7 +3,7 @@ export const SITE = {
   tagline: "TIMELESS BY DESIGN",
   /** Change to your real domain (also update public/sitemap.xml and robots.txt) */
   url: "https://hamiestudio.com",
-  email: "Hami.estudio1@gmail.com",
+  email: "hami.estudio1@gmail.com",
   phoneDisplay: "03013663939",
   phoneTel: "+923013663939",
   whatsappNumber: "923013663939",
