@@ -9,7 +9,7 @@ export const SITE = {
   whatsappNumber: "923013663939",
   instagramHandle: "@hami.estudio",
   instagramUrl: "https://www.instagram.com/hami.estudio",
-  locations: ["Lahore", "Islamabad", "Gujrat"],
+  locations: ["Lahore", "Islamabad", "Gujrat", "Murree", "Karachi"],
   country: "Pakistan",
 } as const;
 

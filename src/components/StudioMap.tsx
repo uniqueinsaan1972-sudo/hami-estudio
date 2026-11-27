@@ -4,15 +4,25 @@ import { prefersReducedMotion } from "../lib/hooks";
 import { Link } from "../lib/router";
 import { Arrow } from "./Hero";
 import { PakistanMap } from "./PakistanMap";
+import { STOPS as CITIES } from "../data/pakistan-map";
+
+/** Share of the route already drawn when each city is reached (by real distance), so dots pop exactly as the line arrives. */
+const ROUTE_AT = (() => {
+  const d = CITIES.map((c, i) => (i ? Math.hypot(c.x - CITIES[i - 1].x, c.y - CITIES[i - 1].y) : 0));
+  const total = d.reduce((a, b) => a + b, 0);
+  let acc = 0;
+  return d.map((x) => (acc += x) / total);
+})();
+const ROUTE_TIME = 3.2;
 
 const FACTS = [
-  { v: "03", l: "Cities we work in", d: "Islamabad, Gujrat and Lahore" },
+  { v: "05", l: "Cities we work in", d: "Murree, Islamabad, Gujrat, Lahore and Karachi" },
   { v: "02", l: "Founders", d: "Hammad Mir & Mahin Ali Mir" },
   { v: "09", l: "Design services", d: "Architecture, interiors, landscape, 3D and more" },
   { v: "04", l: "Steps, idea to handover", d: "Discovery, design, review, delivery" },
 ];
 
-/** Simple studio facts: a small map where the three cities connect, next to four plain facts. */
+/** Simple studio facts: a small map where the five cities connect, next to four plain facts. */
 export function StudioMap() {
   const root = useRef<HTMLElement>(null);
 
@@ -27,10 +37,10 @@ export function StudioMap() {
       tl.to(".mp__land", { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" })
         .to(".mp__land", { fillOpacity: 1, duration: 0.8 }, "-=0.7")
         .addLabel("route", "-=0.2")
-        .to(".mp__route", { strokeDashoffset: 0, duration: 1.3, ease: "none" }, "route")
-        .to(cities[0], { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, "route")
-        .to(cities[1], { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, "route+=0.7")
-        .to(cities[2], { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, "route+=1.3");
+        .to(".mp__route", { strokeDashoffset: 0, duration: ROUTE_TIME, ease: "none" }, "route");
+      cities.forEach((c, i) => {
+        tl.to(c, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, `route+=${(ROUTE_AT[i] * ROUTE_TIME).toFixed(2)}`);
+      });
       gsap.from(".mp__row", { opacity: 0, y: 22, stagger: 0.12, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger: ".mp__list", start: "top 85%", once: true } });
       gsap.utils.toArray<HTMLElement>(".mp__v").forEach((el) => {
         const target = parseInt(el.textContent ?? "0", 10);
@@ -46,7 +56,7 @@ export function StudioMap() {
     <section ref={root} id="studio-map" className="section mp">
       <div className="wrap">
         <p className="eyebrow" data-reveal>Where we work</p>
-        <h2 className="h2" data-words>Three cities. One studio.</h2>
+        <h2 className="h2" data-words>Five cities. One studio.</h2>
         <div className="mp__grid">
           <div className="mp__map"><PakistanMap /></div>
           <div className="mp__list">

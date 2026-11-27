@@ -15,8 +15,8 @@ export default function Home({ ready, fast }: { ready: boolean; fast: boolean })
   const ref = useRef<HTMLElement>(null);
   useReveals(ref);
   useSeo(
-    "Architecture & Interior Design in Lahore, Islamabad & Gujrat",
-    "HAMI ESTUDIO creates thoughtful, timeless architecture and interior design for homes and commercial spaces across Lahore, Islamabad and Gujrat."
+    "Architecture & Interior Design in Lahore, Islamabad, Gujrat, Murree & Karachi",
+    "HAMI ESTUDIO creates thoughtful, timeless architecture and interior design for homes and commercial spaces across Lahore, Islamabad, Gujrat, Murree and Karachi."
   );
   const featured = services.filter((s) => s.featured).slice(0, 3);
   const items = projects.slice(0, 6).map((p) => ({

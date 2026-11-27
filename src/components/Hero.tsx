@@ -1,31 +1,21 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "../lib/gsap";
 import { prefersReducedMotion } from "../lib/hooks";
-
-const POSTER = { src: "/hero/hero-poster.jpg", width: 720, height: 1366 };
-
-/** Plays the background video only when it is sensible: no reduced motion, no data saver, not a slow connection. */
-function canPlayVideo(): boolean {
-  if (prefersReducedMotion()) return false;
-  const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  if (c?.saveData) return false;
-  if (c?.effectiveType && /(^|-)2g$/.test(c.effectiveType)) return false;
-  return true;
-}
+import { Picture } from "./Picture";
+import { HERO } from "../data/hero";
 
 export function Hero({ ready, fast }: { ready: boolean; fast: boolean }) {
   const root = useRef<HTMLElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
   const tl = useRef<gsap.core.Timeline | null>(null);
-  const [src, setSrc] = useState("");
-  const [playing, setPlaying] = useState(false);
+  const [count, setCount] = useState(1);
+  const [act, setAct] = useState(0);
 
   useLayoutEffect(() => {
     if (prefersReducedMotion()) return;
     const mobile = window.matchMedia("(max-width: 899px)").matches;
     const ctx = gsap.context(() => {
       const t = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
-      t.fromTo(".hx__media", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 1.8, ease: "power2.out" }, 0)
+      t.fromTo(".hx__media", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 1.8, ease: "power2.out" }, 0)
         .from(".hx__ln > span", { yPercent: 118, rotate: 4, opacity: 0, stagger: 0.14, duration: 1.15, ease: "power4.out" }, 0.5)
         .from(".hx__desc", { y: 16, opacity: 0, duration: 0.8 }, 1.3)
         .from(".hx__scroll", { opacity: 0, duration: 0.8 }, 1.8);
@@ -37,45 +27,23 @@ export function Hero({ ready, fast }: { ready: boolean; fast: boolean }) {
   }, []);
 
   useEffect(() => {
-    if (ready) tl.current?.timeScale(fast ? 1.8 : 1).play();
+    if (!ready) return;
+    tl.current?.timeScale(fast ? 1.8 : 1).play();
+    if (prefersReducedMotion()) return;
+    const load = window.setTimeout(() => setCount(HERO.length), 2500);
+    const id = window.setInterval(() => setAct((a) => (a + 1) % HERO.length), 7000);
+    return () => { clearTimeout(load); clearInterval(id); };
   }, [ready, fast]);
 
-  // Choose the right file for the screen and start loading shortly after first paint.
-  useEffect(() => {
-    if (!canPlayVideo()) return;
-    const id = window.setTimeout(() => setSrc(window.matchMedia("(max-width: 899px)").matches ? "/hero/hero-m.mp4" : "/hero/hero-d.mp4"), 300);
-    return () => clearTimeout(id);
-  }, []);
-
-  // Pause when the hero is off-screen (saves battery and CPU).
-  useEffect(() => {
-    const v = video.current;
-    if (!v || !src) return;
-    v.muted = true;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.05 });
-    io.observe(v);
-    return () => io.disconnect();
-  }, [src]);
-
+  const current = act < count ? act : 0;
   return (
     <section ref={root} className="hx" aria-label="Introduction">
       <div className="hx__media" aria-hidden="true">
-        <img className="hx__poster" src={POSTER.src} width={POSTER.width} height={POSTER.height} alt="" fetchPriority="high" decoding="async" />
-        {src && (
-          <video
-            ref={video}
-            className={`hx__video${playing ? " is-playing" : ""}`}
-            src={src}
-            poster={POSTER.src}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            disablePictureInPicture
-            onPlaying={() => setPlaying(true)}
-          />
-        )}
+        {HERO.slice(0, count).map((im, i) => (
+          <div key={im.src} className={`hx__slide${i === current ? " is-on" : ""}`} style={{ ["--pos" as string]: im.pos }}>
+            <Picture image={{ ...im, alt: "" }} priority={i === 0} sizes="100vw" />
+          </div>
+        ))}
       </div>
       <div className="hx__shade" aria-hidden="true" />
       <div className="hx__content">

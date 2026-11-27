@@ -3,6 +3,6 @@ module.exports = {
   darkMode: "class",
   content: ["./src/components/ui/**/*.{ts,tsx}"],
   corePlugins: { preflight: false },
-  theme: { extend: { fontFamily: { sans: ["Source Sans 3", "system-ui", "sans-serif"] } } },
+  theme: { extend: { fontFamily: { sans: ["Lato", "system-ui", "sans-serif"] } } },
   plugins: [],
 };

@@ -5,7 +5,7 @@
 .hi-mark{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform,opacity;transform-style:preserve-3d}
 .hi-depth{color:#8a8a8a}
 .hi-front{color:#fff}
-.hi-word{margin:clamp(26px,6vw,40px) 0 0;display:flex;justify-content:center;font-family:"Source Sans 3",system-ui,sans-serif;font-weight:600;font-size:clamp(1.05rem,5.2vw,2.1rem);letter-spacing:.34em;margin-right:-.34em;white-space:nowrap}
+.hi-word{margin:clamp(26px,6vw,40px) 0 0;display:flex;justify-content:center;font-family:"Lato",system-ui,sans-serif;font-weight:600;font-size:clamp(1.05rem,5.2vw,2.1rem);letter-spacing:.34em;margin-right:-.34em;white-space:nowrap}
 .hi-mask{display:inline-block;overflow:hidden;padding-block:.1em}.hi-ch{display:inline-block}.hi-sp{width:.5em}
-.hi-tag{margin:14px 0 0;font:500 clamp(.58rem,2.4vw,.76rem)/1.4 "Source Sans 3",system-ui,sans-serif;letter-spacing:.5em;margin-right:-.5em;color:#777;white-space:nowrap}
+.hi-tag{margin:14px 0 0;font:600 clamp(.58rem,2.4vw,.76rem)/1.4 "Lato",system-ui,sans-serif;letter-spacing:.5em;margin-right:-.5em;color:#fff;white-space:nowrap}
 .hi-skip{position:absolute;right:max(20px,5vw);bottom:calc(24px + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 8px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,245,245,.65);background:none;border:0;cursor:pointer}
