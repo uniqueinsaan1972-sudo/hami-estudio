@@ -36,3 +36,24 @@ export const PROCESS = [
 
 /** Genuine client testimonials only. Leave empty and the section stays hidden. */
 export const TESTIMONIALS: import("./types").Testimonial[] = [];
+
+/** Client marks shown in the "Trusted by" strip. Files live in /public/clients (light, single-colour). */
+export const CLIENTS: { name: string; logo: string; w: number; h: number }[] = [
+  { name: "Chenab Orchard", logo: "/clients/chenab-orchard.webp", w: 491, h: 140 },
+  { name: "River Garden Housing Scheme", logo: "/clients/river-garden.webp", w: 192, h: 140 },
+  { name: "Champs Elysees", logo: "/clients/champs-elysees.webp", w: 234, h: 104 },
+  { name: "Spice Orchid", logo: "/clients/spice-orchid.webp", w: 263, h: 108 },
+  { name: "Water Walk", logo: "/clients/water-walk.webp", w: 357, h: 84 },
+  { name: "HQ Central Command", logo: "/clients/hq-central-command.webp", w: 147, h: 140 },
+  { name: "Pak Army", logo: "/clients/pak-army.webp", w: 121, h: 140 },
+];
+
+/** Genuine client reviews (spelling lightly corrected). */
+export const REVIEWS: { name: string; quote: string }[] = [
+  { name: "tmhdesignstudio", quote: "He’s literally the best of the best! We will be working together for the long haul. I’m highly impressed with his turnaround and overall professionalism. Book him now!" },
+  { name: "nayyarahusain", quote: "Prompt with his timelines and delivery. He understood the requirements and submitted as requested. Would definitely revert back again — highly recommended for future work to others as well." },
+  { name: "andrecortellini", quote: "I had a very specific request and he was able to deliver it, with revision, in a very timely manner. Thank you very much!" },
+  { name: "Ash Mann", quote: "Best in the business. Anyone who needs architect or project home design work, come to this man right here. He can do anything from A to Z." },
+  { name: "shubham_s1999", quote: "Work was very good and looks professional. Definitely suggest to everyone." },
+  { name: "chezplayamx", quote: "I appreciate the time and effort invested into the work delivered." },
+];

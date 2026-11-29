@@ -75,17 +75,14 @@ export function useReveals(scope: RefObject<HTMLElement>, deps: unknown[] = []) 
       });
       gsap.utils.toArray<HTMLElement>(".imgrev").forEach((el) => {
         const media = el.querySelector<HTMLElement>("img, svg");
+        const trigger = { trigger: el, start: "top 90%", once: true };
         gsap.fromTo(
           el,
-          { clipPath: "inset(10% 0% 0% 0%)", opacity: 0 },
-          { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 92%", once: true } }
+          { clipPath: "inset(100% 0% 0% 0%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "power3.inOut", clearProps: "clipPath", scrollTrigger: trigger }
         );
         if (media) {
-          gsap.fromTo(
-            media,
-            { scale: 1.18, filter: `blur(${mobile ? 4 : 10}px)` },
-            { scale: 1, filter: "blur(0px)", duration: 1.6, ease: "power2.out", onComplete: () => gsap.set(media, { clearProps: "transform,filter" }), scrollTrigger: { trigger: el, start: "top 92%", once: true } }
-          );
+          gsap.fromTo(media, { scale: 1.08 }, { scale: 1, duration: 1.6, ease: "power2.out", clearProps: "transform", scrollTrigger: trigger });
         }
       });
       if (!mobile) {

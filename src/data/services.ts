@@ -1,6 +1,6 @@
 import type { Service } from "./types";
 
-/** Images in /public/images/s-*.jpg are illustrative generated artwork; replace with real photography via `npm run images`. */
+/** Each service uses its own photograph from /public/images. Replace with studio photography via `npm run images`. */
 export const services: Service[] = [
   {
     slug: "architectural-design",
@@ -9,7 +9,7 @@ export const services: Service[] = [
     short: "Thoughtful buildings shaped by site, climate, light and the way people live.",
     intro: "From first sketch to construction drawings, we design buildings that sit calmly in their context and remain relevant long after trends pass.",
     approach: [{"title": "Site first", "text": "Orientation, climate, views and local regulations guide every early decision."}, {"title": "Clear geometry", "text": "Honest volumes, proportion and restraint over decoration."}, {"title": "Built to be built", "text": "Resolved details that contractors can execute with confidence."}],
-    image: { src: "/images/s-architectural-design.jpg", alt: "Architectural Design", width: 1540, height: 1054 },
+    image: { src: "/images/hero-a.jpg", alt: "Curved glass facade seen from below", width: 830, height: 1478 },
     featured: true,
   },
   {
@@ -19,7 +19,7 @@ export const services: Service[] = [
     short: "Site-wide planning for housing schemes, campuses and mixed-use developments.",
     intro: "We organise land, access, density and open space into a coherent plan that can grow in phases.",
     approach: [{"title": "Land analysis", "text": "Topography, services and zoning set the framework."}, {"title": "Movement & density", "text": "Roads, pedestrian routes and plot mix planned together."}, {"title": "Phased growth", "text": "Plans that deliver value at every stage of development."}],
-    image: { src: "/images/s-master-planning.jpg", alt: "Master Planning", width: 1600, height: 1000 },
+    image: { src: "/images/landscape-urban-final.jpg", alt: "Campus building with green roof across open landscape", width: 1540, height: 1054 },
   },
   {
     slug: "interior-designing",
@@ -28,7 +28,7 @@ export const services: Service[] = [
     short: "Calm, tactile interiors with natural materials, layered light and considered furniture.",
     intro: "We shape interiors as part of the architecture, with planning, materials, lighting and joinery working as one composition.",
     approach: [{"title": "Plan before style", "text": "Circulation and furniture layout are resolved first."}, {"title": "Natural materials", "text": "Stone, timber, textured plaster and metal chosen to age well."}, {"title": "Layered light", "text": "Warm, controlled lighting that shifts the mood through the day."}],
-    image: { src: "/images/s-interior-designing.jpg", alt: "Interior Designing", width: 1600, height: 1066 },
+    image: { src: "/images/luxury-residence-final.jpg", alt: "Calm white interior with arched openings", width: 1600, height: 746 },
     featured: true,
   },
   {
@@ -38,7 +38,7 @@ export const services: Service[] = [
     short: "Gardens, courtyards and approaches that connect buildings to their surroundings.",
     intro: "Outdoor space is part of the home. We design planting, paving and shade that extend living areas into the landscape.",
     approach: [{"title": "Indoor-outdoor flow", "text": "Terraces and thresholds that make outdoor rooms usable year-round."}, {"title": "Climate-aware planting", "text": "Species and shade suited to the local climate."}, {"title": "Quiet detailing", "text": "Simple hardscape and lighting that frames the architecture."}],
-    image: { src: "/images/s-landscape-design.jpg", alt: "Landscape Design", width: 1600, height: 1000 },
+    image: { src: "/images/luxury-villa-render.jpg", alt: "Courtyard with reflecting pool and planting", width: 1600, height: 1066 },
   },
   {
     slug: "3d-visualization",
@@ -47,7 +47,7 @@ export const services: Service[] = [
     short: "Concept renders and walkthrough imagery to understand a design before it is built.",
     intro: "Visualization lets you see proportions, materials and light early. Renders are always presented as concept imagery.",
     approach: [{"title": "Concept clarity", "text": "Moodboards and massing studies that communicate the idea quickly."}, {"title": "Material realism", "text": "Finishes and lighting tested before anything is ordered."}, {"title": "Honest presentation", "text": "Renders are labelled as visualizations, never passed off as finished buildings."}],
-    image: { src: "/images/s-3d-visualization.jpg", alt: "3D Visualization", width: 1540, height: 1000 },
+    image: { src: "/images/studio-city.jpg", alt: "Monochrome 3D massing model of a city", width: 1200, height: 2007 },
     featured: true,
   },
   {
@@ -57,7 +57,7 @@ export const services: Service[] = [
     short: "Mechanical, electrical and plumbing design coordinated with the architecture.",
     intro: "Services are designed alongside the building so ducts, cabling and pipework are resolved before construction begins.",
     approach: [{"title": "Coordinated early", "text": "MEP routes planned with structure and finishes."}, {"title": "Efficient systems", "text": "Right-sized HVAC, lighting and water systems."}, {"title": "Maintainable", "text": "Access and layout that make upkeep straightforward."}],
-    image: { src: "/images/s-mep-engineering.jpg", alt: "MEP Engineering", width: 1600, height: 1000 },
+    image: { src: "/images/commercial-building-cover.jpg", alt: "Office ceiling with exposed services and lighting", width: 1540, height: 1156 },
   },
   {
     slug: "bim-modeling",
@@ -66,7 +66,7 @@ export const services: Service[] = [
     short: "Data-rich 3D building models for coordination, quantities and clash detection.",
     intro: "A single BIM model keeps every discipline aligned and produces consistent drawings and schedules.",
     approach: [{"title": "One model", "text": "Architecture, structure and services in a shared model."}, {"title": "Clash detection", "text": "Conflicts found on screen, not on site."}, {"title": "Quantities", "text": "Reliable schedules that support accurate estimates."}],
-    image: { src: "/images/s-bim-modeling.jpg", alt: "BIM Modeling", width: 1600, height: 1000 },
+    image: { src: "/images/hero-b.jpg", alt: "Structural geometry of a spiral stair", width: 904, height: 1356 },
   },
   {
     slug: "construction-documentation",
@@ -75,7 +75,7 @@ export const services: Service[] = [
     short: "Complete drawing sets and specifications ready for tender and construction.",
     intro: "Clear, coordinated documents that let contractors price accurately and build without guesswork.",
     approach: [{"title": "Working drawings", "text": "Plans, sections, elevations and details."}, {"title": "Specifications", "text": "Materials and workmanship clearly defined."}, {"title": "Approvals", "text": "Support with the submissions authorities require."}],
-    image: { src: "/images/s-construction-documentation.jpg", alt: "Construction Documentation", width: 1600, height: 1000 },
+    image: { src: "/images/hero-c.jpg", alt: "Detail of a tower facade", width: 830, height: 1478 },
   },
   {
     slug: "project-management",
@@ -84,7 +84,7 @@ export const services: Service[] = [
     short: "Site supervision, scheduling and handover so the built result matches the design.",
     intro: "Design is only finished when it is built well. We coordinate teams, budgets and timelines through to a careful handover.",
     approach: [{"title": "Supervision", "text": "Regular site visits checked against the drawings."}, {"title": "Programme & cost", "text": "Schedules and budgets tracked and reported."}, {"title": "Handover", "text": "A structured close-out so you receive the space as designed."}],
-    image: { src: "/images/s-project-management.jpg", alt: "Project Management", width: 1600, height: 1000 },
+    image: { src: "/images/residential-interior-cover.jpg", alt: "Completed office interior at handover", width: 1540, height: 1072 },
     featured: true,
   },
 ];

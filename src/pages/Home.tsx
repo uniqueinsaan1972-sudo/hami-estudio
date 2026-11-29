@@ -4,12 +4,13 @@ import { Coverflow } from "../components/Coverflow";
 import { StudioMap } from "../components/StudioMap";
 import { ServiceShowcase } from "../components/ServiceShowcase";
 import { ProcessSection } from "../components/ProcessSection";
+import { Clients } from "../components/Clients";
+import { Reviews } from "../components/Reviews";
 import { Link } from "../lib/router";
 import { useReveals } from "../lib/hooks";
 import { useSeo } from "../lib/seo";
 import { services } from "../data/services";
 import { projects } from "../data/projects";
-import { TESTIMONIALS } from "../data/site";
 
 export default function Home({ ready, fast }: { ready: boolean; fast: boolean }) {
   const ref = useRef<HTMLElement>(null);
@@ -98,34 +99,9 @@ export default function Home({ ready, fast }: { ready: boolean; fast: boolean })
 
       <ProcessSection />
 
-      {TESTIMONIALS.length > 0 && (
-        <section className="section">
-          <div className="wrap">
-            <p className="eyebrow" data-reveal>Testimonials</p>
-            <div className="cards3">
-              {TESTIMONIALS.map((t) => (
-                <blockquote key={t.name} className="quote" data-reveal>
-                  <p>“{t.quote}”</p>
-                  <footer>
-                    {t.name}
-                    {t.detail ? ` — ${t.detail}` : ""}
-                  </footer>
-                </blockquote>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      <Clients />
 
-      <section className="section cta">
-        <div className="wrap cta__in" data-depth>
-          <h2 className="h1" data-words>Let's create something timeless.</h2>
-          <p data-reveal>Have a project in mind? Let's discuss how we can bring your vision to life.</p>
-          <Link href="/contact" className="btn btn--light" data-reveal>
-            START YOUR PROJECT <Arrow />
-          </Link>
-        </div>
-      </section>
+      <Reviews />
     </main>
   );
 }

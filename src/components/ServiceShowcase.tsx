@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { gsap } from "../lib/gsap";
 import { Link, useRoute } from "../lib/router";
-import { prefersReducedMotion, useMediaQuery } from "../lib/hooks";
+import { prefersReducedMotion } from "../lib/hooks";
 import type { Service } from "../data/types";
 import { Picture } from "./Picture";
 import { Arrow } from "./Hero";
+import { Typewriter } from "./Typewriter";
 
 /** Featured services: editorial 3D gallery. Centre panel sharp, neighbours smaller and dimmed. Swipe on touch. */
 export function ServiceShowcase({ items }: { items: Service[] }) {
-  const desktop = useMediaQuery("(min-width: 900px)");
   const { navigate } = useRoute();
   const [active, setActive] = useState(0);
   const info = useRef<HTMLDivElement>(null);
@@ -44,27 +44,17 @@ export function ServiceShowcase({ items }: { items: Service[] }) {
         </div>
       </div>
       <div className="ss__stage" onPointerDown={down} onPointerUp={up} onPointerCancel={up} onPointerLeave={up}>
-        {items.map((it, i) => {
-          const off = i - active;
-          const abs = Math.abs(off);
-          return (
-            <div
-              key={it.slug}
-              className={`ss__slide${off === 0 ? " is-active" : ""}`}
-              style={{
-                transform: `translateX(calc(-50% + ${off * (desktop ? 60 : 62)}%)) translateZ(${-abs * 130}px) rotateY(${off * -16}deg) scale(${off === 0 ? 1 : 0.82})`,
-                opacity: abs > 1 ? 0 : 1,
-                zIndex: 10 - abs,
-                pointerEvents: abs > 1 ? "none" : "auto",
-              }}
-              aria-hidden={off !== 0}
-              onClick={() => { if (drag.current.moved) return; off === 0 ? navigate(`/services/${it.slug}`) : go(i); }}
-            >
-              <Picture image={it.image} variant={i} sizes="(min-width: 900px) 40vw, 76vw" />
-              <span className="ss__tag" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-            </div>
-          );
-        })}
+        {items.map((it, i) => (
+          <div
+            key={it.slug}
+            className={`ss__slide${i === active ? " is-active" : ""}`}
+            aria-hidden={i !== active}
+            onClick={() => { if (drag.current.moved) return; i === active ? navigate(`/services/${it.slug}`) : go(i); }}
+          >
+            <Picture image={it.image} variant={i} sizes="(min-width: 900px) 50vw, 100vw" />
+          </div>
+        ))}
+        <span className="cap" key={s.slug}><Typewriter text={s.title} delay={350} /></span>
       </div>
     </div>
   );
