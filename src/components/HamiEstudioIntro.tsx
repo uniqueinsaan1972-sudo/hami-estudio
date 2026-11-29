@@ -4,7 +4,7 @@ import { LogoMark } from "./LogoMark";
 import "./HamiEstudioIntro.css";
 
 interface Props { onLift?: () => void; onDone?: () => void }
-const WORD = Array.from("HAMI ESTUDIO");
+const WORD = Array.from("HAMI ESTUDIÓ");
 
 export default function HamiEstudioIntro({ onLift, onDone }: Props) {
   const [show, setShow] = useState(true);
@@ -38,7 +38,7 @@ export default function HamiEstudioIntro({ onLift, onDone }: Props) {
 
   if (!show) return null;
   return (
-    <div ref={root} className="hami-intro" role="status" aria-label="HAMI ESTUDIO, timeless by design">
+    <div ref={root} className="hami-intro" role="status" aria-label="HAMI ESTUDIÓ, timeless by design">
       <div className="hi-glow" aria-hidden="true" />
       <div className="hi-stage">
         <div className="hi-3d" aria-hidden="true">

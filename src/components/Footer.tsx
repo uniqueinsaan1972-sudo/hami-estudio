@@ -1,7 +1,6 @@
 import { Link } from "../lib/router";
 import { NAV, SITE } from "../data/site";
 import { Logo3D } from "./Logo3D";
-import { LogoMark } from "./LogoMark";
 
 const STATS = [
   { v: "100+", l: "Projects Delivered" },
@@ -22,8 +21,7 @@ export function Footer() {
       <div className="wrap ft">
         <div className="ft__brand">
           <Link href="/" className="ft__logo" aria-label="HAMI ESTUDIO home">
-            <LogoMark className="ft__mark" />
-            <span className="ft__name">HAMI ESTUDIO</span>
+            <span className="ft__name">HAMI ESTUDIÓ</span>
           </Link>
           <p className="ft__tag">Timeless by design.</p>
           <p className="ft__loc">{SITE.locations.join(" · ")}</p>
@@ -50,7 +48,7 @@ export function Footer() {
       </div>
 
       <div className="wrap ft__base">
-        <span>© {new Date().getFullYear()} HAMI ESTUDIO. All rights reserved.</span>
+        <span>© HAMI ESTUDIO. All rights reserved.</span>
         <span>Architecture · Interior · Landscape</span>
       </div>
     </footer>

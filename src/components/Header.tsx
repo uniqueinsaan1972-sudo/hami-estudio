@@ -7,7 +7,7 @@ export function Logo() {
   return (
     <span className="logo">
       <LogoMark className="logo__mark" />
-      <span className="logo__text">HAMI ESTUDIO</span>
+      <span className="logo__text">HAMI ESTUDIÓ</span>
     </span>
   );
 }

@@ -30,7 +30,7 @@ export function Picture({ image, variant = 0, sizes = "100vw", priority = false,
         height={image.height}
         loading={priority ? "eager" : "lazy"}
         decoding={priority ? "sync" : "async"}
-        {...(priority ? { fetchPriority: "high" as const } : {})}
+        {...(priority ? ({ fetchpriority: "high" } as Record<string, string>) : {})}
       />
     </picture>
   );
