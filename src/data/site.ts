@@ -4,13 +4,15 @@ export const SITE = {
   /** Change to your real domain (also update public/sitemap.xml and robots.txt) */
   url: "https://hamiestudio.site",
   email: "hami.estudio1@gmail.com",
-  phoneDisplay: "03457254660",
+  phoneDisplay: "+92 345 7254660",
   phoneTel: "+923457254660",
   whatsappNumber: "923457254660",
   instagramHandle: "@hami.estudio",
   instagramUrl: "https://www.instagram.com/hami.estudio",
   locations: ["Lahore", "Islamabad", "Gujrat", "Murree", "Karachi"],
   country: "Pakistan",
+  founder: "Hammad Mir",
+  coFounder: "Mahin Ali Mir",
 } as const;
 
 export const WA_MESSAGE =
@@ -24,6 +26,7 @@ export const NAV = [
   { label: "Projects", href: "/projects" },
   { label: "Services", href: "/services" },
   { label: "Studio", href: "/studio" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
@@ -40,11 +43,9 @@ export const TESTIMONIALS: import("./types").Testimonial[] = [];
 /** Client marks shown in the "Trusted by" strip. Files live in /public/clients (light, single-colour). */
 export const CLIENTS: { name: string; logo: string; w: number; h: number }[] = [
   { name: "Chenab Orchard", logo: "/clients/chenab-orchard.webp", w: 491, h: 140 },
+  { name: "Saddique Emporium", logo: "/clients/saddique-emporium.webp", w: 185, h: 140 },
   { name: "River Garden Housing Scheme", logo: "/clients/river-garden.webp", w: 192, h: 140 },
-  { name: "Champs Elysees", logo: "/clients/champs-elysees.webp", w: 234, h: 104 },
   { name: "Spice Orchid", logo: "/clients/spice-orchid.webp", w: 263, h: 108 },
-  { name: "Water Walk", logo: "/clients/water-walk.webp", w: 357, h: 84 },
-  { name: "HQ Central Command", logo: "/clients/hq-central-command.webp", w: 147, h: 140 },
   { name: "Pak Army", logo: "/clients/pak-army.webp", w: 121, h: 140 },
 ];
 

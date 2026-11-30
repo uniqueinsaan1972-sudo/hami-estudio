@@ -5,20 +5,16 @@ import { StudioMap } from "../components/StudioMap";
 import { ServiceShowcase } from "../components/ServiceShowcase";
 import { ProcessSection } from "../components/ProcessSection";
 import { Clients } from "../components/Clients";
+import { Backdrop } from "../components/Backdrop";
 import { Reviews } from "../components/Reviews";
 import { Link } from "../lib/router";
 import { useReveals } from "../lib/hooks";
-import { useSeo } from "../lib/seo";
 import { services } from "../data/services";
 import { projects } from "../data/projects";
 
 export default function Home({ ready, fast }: { ready: boolean; fast: boolean }) {
   const ref = useRef<HTMLElement>(null);
   useReveals(ref);
-  useSeo(
-    "Architecture & Interior Design in Lahore, Islamabad, Gujrat, Murree & Karachi",
-    "HAMI ESTUDIO creates thoughtful, timeless architecture and interior design for homes and commercial spaces across Lahore, Islamabad, Gujrat, Murree and Karachi."
-  );
   const featured = services.filter((s) => s.featured).slice(0, 3);
   const items = projects.slice(0, 6).map((p) => ({
     id: p.slug,
@@ -33,7 +29,8 @@ export default function Home({ ready, fast }: { ready: boolean; fast: boolean })
     <main ref={ref}>
       <Hero ready={ready} fast={fast} />
 
-      <section id="studio-intro" className="section intro-sec">
+      <section id="studio-intro" className="section intro-sec has-bd">
+        <Backdrop variant="waves" tone="light" />
         <div className="wrap intro-sec__grid" data-depth>
           <div>
             <p className="eyebrow" data-reveal>The Studio</p>
@@ -102,6 +99,27 @@ export default function Home({ ready, fast }: { ready: boolean; fast: boolean })
       <Clients />
 
       <Reviews />
+
+      <section className="section" aria-labelledby="home-answers">
+        <div className="wrap two">
+          <div>
+            <p className="eyebrow" data-reveal>Architecture in Pakistan</p>
+            <h2 id="home-answers" className="h2" data-words>Residential, commercial and villa design.</h2>
+          </div>
+          <div className="prose-home">
+            <p data-reveal>
+              HAMI ESTUDIO is an architecture and interior design studio serving Lahore, Islamabad, Gujrat, Murree and Karachi. We design family homes and villas, workplaces and commercial buildings, and the interiors and landscapes that go with them.
+            </p>
+            <p data-reveal>
+              New to working with an architect? Start with our short guides: <Link href="/blog/what-does-an-architecture-firm-do">what an architecture firm does</Link>, <Link href="/blog/how-to-choose-an-architect-in-pakistan">how to choose an architect</Link> and <Link href="/blog/architectural-design-cost-in-pakistan">what affects design fees</Link>.
+            </p>
+            <div className="contact__btns" data-reveal>
+              <Link href="/projects" className="btn btn--dark">EXPLORE OUR PROJECTS <Arrow /></Link>
+              <Link href="/contact" className="btn btn--light">CONTACT HAMI ESTUDIO <Arrow /></Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

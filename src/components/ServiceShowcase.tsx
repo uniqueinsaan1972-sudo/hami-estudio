@@ -43,7 +43,7 @@ export function ServiceShowcase({ items }: { items: Service[] }) {
           <button className="icon-btn" onClick={() => go(active + 1)} disabled={active === n - 1} aria-label="Next service"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg></button>
         </div>
       </div>
-      <div className="ss__stage" onPointerDown={down} onPointerUp={up} onPointerCancel={up} onPointerLeave={up}>
+      <div className="ss__stage imgrev" onPointerDown={down} onPointerUp={up} onPointerCancel={up} onPointerLeave={up}>
         {items.map((it, i) => (
           <div
             key={it.slug}

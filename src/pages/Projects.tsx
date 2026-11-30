@@ -5,7 +5,6 @@ import { Arrow } from "../components/Hero";
 import { Typewriter } from "../components/Typewriter";
 import { gsap } from "../lib/gsap";
 import { prefersReducedMotion, useReveals } from "../lib/hooks";
-import { useSeo } from "../lib/seo";
 import { projects } from "../data/projects";
 
 export default function Projects() {
@@ -17,7 +16,6 @@ export default function Projects() {
   const loop = [...projects, ...projects];
 
   useReveals(ref, [cat]);
-  useSeo("Projects", "Architecture and interior design projects by HAMI ESTUDIO in Lahore, Islamabad, Gujrat, Murree and Karachi.");
 
   useLayoutEffect(() => {
     if (!ref.current || prefersReducedMotion()) return;
@@ -70,17 +68,19 @@ export default function Projects() {
           ) : (
             <div className="pj-grid" key={cat}>
               {shown.map((p, i) => (
-                <Link key={p.slug} href={`/projects/${p.slug}`} className="pj-item" data-reveal>
+                <Link key={p.slug} href={`/projects/${p.slug}`} className="pj-item">
                   <div className="pj-item__img imgrev">
-                    <Picture image={p.cover} variant={i} sizes="(min-width: 900px) 46vw, 100vw" />
+                    <Picture image={p.cover} variant={i} sizes="(min-width: 900px) 46vw, 40vw" />
                     <span className="cap"><Typewriter text={p.name} /></span>
                   </div>
                   <div className="pj-item__meta">
                     <span className="pj-item__n">{String(i + 1).padStart(2, "0")}</span>
-                    <div>
+                    <div className="pj-item__txt" data-reveal>
                       <span className="pill-tag">{p.category}</span>
                       <h2>{p.name}</h2>
-                      <p>{p.location}</p>
+                      <p className="pj-item__loc">{p.location}</p>
+                      <p className="pj-item__d">{p.description}</p>
+                      <span className="pj-item__more" aria-hidden="true">Learn More <Arrow /></span>
                     </div>
                     <span className="pj-item__go" aria-hidden="true"><Arrow /></span>
                   </div>

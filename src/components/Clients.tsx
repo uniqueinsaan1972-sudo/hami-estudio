@@ -18,8 +18,8 @@ export function Clients() {
 
       <div className="cl__rail" data-reveal>
         <div className="cl__track">
-          {[0, 1].map((copy) => (
-            <ul key={copy} className="cl__set" aria-hidden={copy === 1 ? "true" : undefined}>
+          {[0, 1, 2, 3].map((copy) => (
+            <ul key={copy} className="cl__set" aria-hidden={copy > 0 ? "true" : undefined}>
               {CLIENTS.map((c) => (
                 <li key={c.name} className="cl__item">
                   <img src={c.logo} alt={copy === 0 ? c.name : ""} width={c.w} height={c.h} loading="lazy" decoding="async" />

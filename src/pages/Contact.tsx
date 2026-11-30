@@ -1,9 +1,9 @@
 import { useRef, useState, type FormEvent } from "react";
 import { useReveals } from "../lib/hooks";
-import { useSeo } from "../lib/seo";
 import { SITE, waLink } from "../data/site";
 import { WaIcon } from "../components/WhatsAppButton";
 import { services } from "../data/services";
+import { Backdrop } from "../components/Backdrop";
 
 type Errors = Partial<Record<string, string>>;
 const REQUIRED: [string, string][] = [["name", "Your name"], ["projectType", "Type of work"], ["location", "Place"], ["message", "Message"]];
@@ -11,7 +11,6 @@ const REQUIRED: [string, string][] = [["name", "Your name"], ["projectType", "Ty
 export default function Contact() {
   const ref = useRef<HTMLElement>(null);
   useReveals(ref);
-  useSeo("Contact", "Contact HAMI ESTUDIO by phone, WhatsApp, email or send your project details on WhatsApp.");
   const [errors, setErrors] = useState<Errors>({});
   const [wa, setWa] = useState("");
 
@@ -37,7 +36,8 @@ export default function Contact() {
 
   return (
     <main ref={ref} className="page-top">
-      <section className="section">
+      <section className="section has-bd">
+        <Backdrop variant="waves" tone="dark" />
         <div className="wrap contact">
           <div>
             <p className="eyebrow">Contact</p>

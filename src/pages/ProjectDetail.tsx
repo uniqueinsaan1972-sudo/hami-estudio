@@ -1,10 +1,11 @@
 import { useRef } from "react";
 import { Link } from "../lib/router";
 import { Picture } from "../components/Picture";
+import { Breadcrumbs } from "../components/Breadcrumbs";
+import { ShareBar } from "../components/ShareBar";
 import { ProjectViewer } from "../components/ProjectViewer";
 import { Arrow } from "../components/Hero";
 import { useReveals } from "../lib/hooks";
-import { useSeo } from "../lib/seo";
 import { getProject } from "../data/projects";
 import NotFound from "./NotFound";
 
@@ -12,7 +13,6 @@ export default function ProjectDetail({ slug }: { slug: string }) {
   const ref = useRef<HTMLElement>(null);
   const p = getProject(slug);
   useReveals(ref, [slug]);
-  useSeo(p?.name ?? "Project not found", p?.description.slice(0, 155) ?? "Project not found", p?.cover?.src);
   if (!p) return <NotFound />;
 
   return (
@@ -26,6 +26,9 @@ export default function ProjectDetail({ slug }: { slug: string }) {
         </div>
       </section>
       <section className="section">
+        <div className="wrap">
+          <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Projects", href: "/projects" }, { name: p.name }]} />
+        </div>
         <div className="wrap two">
           <dl className="facts" data-reveal>
             <div><dt>Location</dt><dd>{p.location}</dd></div>
@@ -52,7 +55,8 @@ export default function ProjectDetail({ slug }: { slug: string }) {
       <section className="section cta">
         <div className="wrap cta__in">
           <h2 className="h1">Planning something similar?</h2>
-          <Link href="/contact" className="btn btn--light">START A PROJECT <Arrow /></Link>
+          <Link href="/contact" className="btn btn--light">START YOUR PROJECT <Arrow /></Link>
+          <ShareBar path={`/projects/${p.slug}`} title={`${p.name} — HAMI ESTUDIO`} image={`/og/project-${p.slug}.jpg`} />
         </div>
       </section>
     </main>

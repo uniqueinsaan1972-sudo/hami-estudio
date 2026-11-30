@@ -38,7 +38,7 @@ function splitWords(el: HTMLElement): HTMLElement[] {
 /**
  * Scroll choreography for a page scope:
  *  [data-reveal]  fade + rise          [data-words]  staggered word reveal
- *  .imgrev        clip + blur-to-sharp + slow zoom   .shero__img  subtle parallax
+ *  .imgrev        blur + fade + rise, slow settle    .shero__img  subtle parallax
  * Blur is only used during the short reveal, never as a permanent effect.
  */
 export function useReveals(scope: RefObject<HTMLElement>, deps: unknown[] = []) {
@@ -75,14 +75,14 @@ export function useReveals(scope: RefObject<HTMLElement>, deps: unknown[] = []) 
       });
       gsap.utils.toArray<HTMLElement>(".imgrev").forEach((el) => {
         const media = el.querySelector<HTMLElement>("img, svg");
-        const trigger = { trigger: el, start: "top 90%", once: true };
+        const trigger = { trigger: el, start: "top 92%", once: true };
         gsap.fromTo(
           el,
-          { clipPath: "inset(100% 0% 0% 0%)" },
-          { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "power3.inOut", clearProps: "clipPath", scrollTrigger: trigger }
+          { opacity: 0, y: 36, filter: "blur(14px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.2, ease: "power3.out", clearProps: "opacity,transform,filter", scrollTrigger: trigger }
         );
         if (media) {
-          gsap.fromTo(media, { scale: 1.08 }, { scale: 1, duration: 1.6, ease: "power2.out", clearProps: "transform", scrollTrigger: trigger });
+          gsap.fromTo(media, { scale: 1.06 }, { scale: 1, duration: 1.7, ease: "power2.out", clearProps: "transform", scrollTrigger: trigger });
         }
       });
       if (!mobile) {

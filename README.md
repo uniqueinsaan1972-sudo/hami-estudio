@@ -35,3 +35,12 @@ Full intro plays once per browser session on `/` (skippable, disabled for reduce
 
 ## Logo
 `src/components/LogoMark.tsx` is the vector symbol rebuilt from the construction sheet (9:12). Static copies: `public/logo-mark.svg` (white) and `public/logo-mark-black.svg`. Replace the path in `LogoMark.tsx` if the official master SVG is supplied.
+
+
+## SEO, AEO, GEO and blog (how it works)
+- **One source of truth:** `src/data/seo.ts` builds every page's title, description, canonical, Open Graph image, JSON-LD (WebPage, Service, CreativeWork, BlogPosting, FAQPage, BreadcrumbList) and a crawlable HTML snapshot. `src/lib/seo.ts` applies it while visitors navigate.
+- **Build:** `npm run build` = type-check, `vite build`, then `scripts/prerender.mjs`, which writes a real HTML file for every URL, `404.html` and `sitemap.xml` (with image entries). The build fails if the template cannot be processed.
+- **Organization / Founder / team schema:** hand-written in `index.html` (`@graph`). Edit it there if business details change, and keep `src/data/site.ts` in step.
+- **Add a blog article:** add an entry to `src/data/articles.ts`, run `npm run og` (creates the 1200x630 share card), then `npm run check:seo`. The blog index, sitemap, prerender and share buttons update automatically. Write from real studio experience; do not invent statistics, prices or client stories.
+- **Add a project:** add it to `src/data/projects.ts` (see above), run `npm run images` and `npm run og`. Remove `demo: true` only for real, completed work.
+- **Checks:** `npm run check:seo` (add `-- --dist` after a build) verifies title/description length and uniqueness, one H1 per page, internal links, image files, declared image sizes, JSON-LD and the sitemap.

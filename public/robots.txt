@@ -1,3 +1,4 @@
+# HAMI ESTUDIO: all crawlers, including search and AI answer engines, are welcome.
 User-agent: *
 Allow: /
 Disallow: /api/

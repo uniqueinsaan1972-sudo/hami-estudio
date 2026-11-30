@@ -1,10 +1,11 @@
 import { useRef } from "react";
 import { Link } from "../lib/router";
 import { Picture } from "../components/Picture";
+import { Breadcrumbs } from "../components/Breadcrumbs";
+import { ShareBar } from "../components/ShareBar";
 import { ProcessSection } from "../components/ProcessSection";
 import { Arrow } from "../components/Hero";
 import { useReveals } from "../lib/hooks";
-import { useSeo } from "../lib/seo";
 import { getService, services } from "../data/services";
 import { projects } from "../data/projects";
 import NotFound from "./NotFound";
@@ -13,7 +14,6 @@ export default function ServiceDetail({ slug }: { slug: string }) {
   const ref = useRef<HTMLElement>(null);
   const s = getService(slug);
   useReveals(ref, [slug]);
-  useSeo(s?.title ?? "Service not found", s?.short ?? "Service not found");
   if (!s) return <NotFound />;
   const idx = services.indexOf(s);
   const related = projects.filter((p) => p.services?.includes(s.slug));
@@ -30,6 +30,9 @@ export default function ServiceDetail({ slug }: { slug: string }) {
       </section>
 
       <section className="section">
+        <div className="wrap">
+          <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Services", href: "/services" }, { name: s.title }]} />
+        </div>
         <div className="wrap two">
           <p className="lead" data-reveal>{s.intro}</p>
           <div>
@@ -73,7 +76,8 @@ export default function ServiceDetail({ slug }: { slug: string }) {
       <section className="section cta">
         <div className="wrap cta__in">
           <h2 className="h1">Discuss your {s.title.toLowerCase()} project.</h2>
-          <Link href="/contact" className="btn btn--light">START A PROJECT <Arrow /></Link>
+          <Link href="/contact" className="btn btn--light">DISCUSS YOUR DESIGN <Arrow /></Link>
+          <ShareBar path={`/services/${s.slug}`} title={`${s.title} — HAMI ESTUDIO`} image={`/og/service-${s.slug}.jpg`} />
         </div>
       </section>
     </main>

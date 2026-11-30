@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { REVIEWS } from "../data/site";
+import { Backdrop } from "./Backdrop";
 import { prefersReducedMotion } from "../lib/hooks";
 
 const SLIDE_MS = 7000;
@@ -27,7 +28,8 @@ export function Reviews() {
   };
 
   return (
-    <section className="section rv" aria-labelledby="rv-h">
+    <section className="section rv has-bd" aria-labelledby="rv-h">
+      <Backdrop variant="corner" tone="dark" />
       <div className="wrap rv__grid">
         <div className="rv__side">
           <p className="eyebrow" data-reveal>Client reviews</p>

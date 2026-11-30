@@ -5,12 +5,11 @@ import { Arrow } from "../components/Hero";
 import { Picture } from "../components/Picture";
 import { projects } from "../data/projects";
 import { useReveals } from "../lib/hooks";
-import { useSeo } from "../lib/seo";
+import { SITE } from "../data/site";
 
 const TEAM = [
   { name: "HAMMAD MIR", role: "CEO & Founder", initials: "HM" },
   { name: "MAHIN ALI MIR", role: "Co-Founder", initials: "MM" },
-  { name: "ANEEZA MIR", role: "Business Development Executive", initials: "AM" },
 ];
 
 const VALUES = [
@@ -29,7 +28,6 @@ const PILLARS = [
 export default function Studio() {
   const ref = useRef<HTMLElement>(null);
   useReveals(ref);
-  useSeo("The Studio", "HAMI ESTUDIO — Timeless by Design. Meet the studio founded by Hammad Mir and Mahin Ali Mir.");
   return (
     <main ref={ref}>
       <section className="shero shero--short">
@@ -97,6 +95,18 @@ export default function Studio() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap two">
+          <div>
+            <p className="eyebrow" data-reveal>Where we work</p>
+            <h2 className="h2" data-words>Across Pakistan.</h2>
+          </div>
+          <p className="lead" data-reveal>
+            We serve clients in {SITE.locations.slice(0, -1).join(", ")} and {SITE.locations[SITE.locations.length - 1]}. If your site is elsewhere, get in touch and we will tell you what is possible.
+          </p>
         </div>
       </section>
 

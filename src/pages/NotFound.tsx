@@ -1,8 +1,6 @@
 import { Link } from "../lib/router";
-import { useSeo } from "../lib/seo";
 
 export default function NotFound() {
-  useSeo("Page not found", "This page could not be found.");
   return (
     <main className="page-top section">
       <div className="wrap empty empty--light">

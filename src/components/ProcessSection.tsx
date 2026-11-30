@@ -1,3 +1,4 @@
+import { Backdrop } from "./Backdrop";
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "../lib/gsap";
 import { prefersReducedMotion } from "../lib/hooks";
@@ -30,7 +31,8 @@ export function ProcessSection({ id }: { id?: string }) {
   }, []);
 
   return (
-    <section ref={root} id={id} className="section process">
+    <section ref={root} id={id} className="section process has-bd">
+      <Backdrop variant="glass" tone="light" />
       <div className="wrap">
         <p className="eyebrow" data-reveal>
           Design Process

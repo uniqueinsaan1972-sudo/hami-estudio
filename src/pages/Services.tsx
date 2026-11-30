@@ -4,16 +4,16 @@ import { Picture } from "../components/Picture";
 import { Arrow } from "../components/Hero";
 import { Typewriter } from "../components/Typewriter";
 import { useReveals } from "../lib/hooks";
-import { useSeo } from "../lib/seo";
 import { services } from "../data/services";
+import { Backdrop } from "../components/Backdrop";
 
 export default function Services() {
   const ref = useRef<HTMLElement>(null);
   useReveals(ref);
-  useSeo("Services", "Architectural design, interior design, residential, commercial, landscape and 3D visualization by HAMI ESTUDIO.");
   return (
     <main ref={ref} className="page-top">
-      <section className="section">
+      <section className="section has-bd">
+        <Backdrop variant="waves" tone="dark" />
         <div className="wrap">
           <p className="eyebrow">Services</p>
           <h1 className="h1" data-words>What we design.</h1>

@@ -29,44 +29,44 @@ export function Footer() {
         ))}
       </div>
 
-      <div className="wrap fx">
-        <form className="fx__news" onSubmit={subscribe} noValidate>
-          <label htmlFor="fx-email">Sign up for our newsletter</label>
-          <div className="fx__row">
-            <input id="fx-email" type="email" name="email" autoComplete="email" placeholder="info@gmail.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-            <button type="submit" className="btn btn--light">Submit</button>
-          </div>
-          {msg && <p className={`ft__msg${msg.ok ? "" : " is-err"}`} role="status">{msg.text}</p>}
-        </form>
+      <div className="wrap fz">
+        <div className="fz__brand">
+          <Link href="/" aria-label="HAMI ESTUDIO home">
+            <img src="/hami-wordmark.webp" alt="HAMI ESTUDIÓ" width={715} height={84} loading="lazy" decoding="async" />
+          </Link>
+          <p>Timeless by design.</p>
+        </div>
 
-        <div className="fx__cols">
-          <nav className="fx__col" aria-label="Pages">
-            <h2 className="ft__h">Pages</h2>
+        <div className="fz__links">
+          <nav aria-label="Pages">
+            <p className="fz__h">Pages</p>
             {NAV.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
           </nav>
-          <div className="fx__col">
-            <h2 className="ft__h">Social</h2>
+          <div>
+            <p className="fz__h">Social</p>
             <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>
             <a href={`mailto:${SITE.email}`}>Email</a>
             <a href={`tel:${SITE.phoneTel}`}>Call</a>
           </div>
-          <div className="fx__col">
-            <h2 className="ft__h">Start a project</h2>
-            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-            <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>
-            <Link href="/contact" className="btn btn--light fx__btn">Start a project</Link>
+        </div>
+
+        <form className="fz__news" onSubmit={subscribe} noValidate>
+          <label htmlFor="fz-email">Sign up for our newsletter</label>
+          <div className="fz__row">
+            <input id="fz-email" type="email" name="email" autoComplete="email" placeholder="info@gmail.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <button type="submit" className="btn btn--light">Submit</button>
           </div>
-        </div>
+          {msg && <p className={`ft__msg${msg.ok ? "" : " is-err"}`} role="status">{msg.text}</p>}
+        </form>
+      </div>
 
-        <p className="fx__loc">{SITE.locations.join(" · ")}</p>
-
-        <div className="fx__base">
-          <span>© HAMI ESTUDIO. All rights reserved.</span>
-          <span className="ft__legal">
-            <a href="https://saudarchitects.com/term-and-condition" target="_blank" rel="noopener noreferrer">Terms and Conditions</a>
-            <a href="https://saudarchitects.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-          </span>
-        </div>
+      <div className="wrap fz__base">
+        <span>© {new Date().getFullYear()} HAMI ESTUDIO. All rights reserved.</span>
+        <span className="fz__legal">
+          <Link href="/terms">Terms and Conditions</Link>
+          <Link href="/privacy">Privacy Policy</Link>
+          <Link href="/faq">FAQ</Link>
+        </span>
       </div>
     </footer>
   );
