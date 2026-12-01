@@ -20,6 +20,7 @@ const Privacy = lazy(() => import("./pages/Privacy"));
 const Faq = lazy(() => import("./pages/Faq"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
+const Area = lazy(() => import("./pages/Area"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const SEEN_KEY = "hami:intro-seen";
@@ -49,6 +50,7 @@ function Routes({ ready, fast }: { ready: boolean; fast: boolean }) {
   else if (clean === "/terms") view = <Terms />;
   else if (clean === "/privacy") view = <Privacy />;
   else if (clean === "/faq") view = <Faq />;
+  else if (clean === "/architects-in-lahore" || clean === "/architects-in-gujrat") view = <Area slug={clean.slice(1)} />;
   else if (clean === "/blog") view = <Blog />;
   else if (clean.startsWith("/blog/")) view = <BlogPost slug={clean.slice(6)} />;
   else view = <NotFound />;

@@ -16,6 +16,7 @@ const { projects } = await loadModule(root, "src/data/projects.ts");
 const { services } = await loadModule(root, "src/data/services.ts");
 const { articles } = await loadModule(root, "src/data/articles.ts");
 const { FAQS } = await loadModule(root, "src/data/faq.ts");
+const { areas } = await loadModule(root, "src/data/areas.ts");
 
 const errors = [];
 const warns = [];
@@ -52,6 +53,7 @@ const imgs = [];
 for (const p of projects) imgs.push(p.cover, ...(p.before ?? []), ...(p.renders ?? []), ...(p.final ?? []));
 for (const s of services) imgs.push(s.image);
 for (const a of articles) imgs.push(a.image);
+for (const a of areas) imgs.push(a.image);
 for (const im of imgs.filter(Boolean)) {
   const f = pub(im.src);
   if (!fs.existsSync(f)) { err(`missing image ${im.src}`); continue; }

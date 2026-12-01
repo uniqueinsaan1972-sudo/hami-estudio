@@ -1,9 +1,9 @@
 import { useRef, useState, type FormEvent } from "react";
 import { useReveals } from "../lib/hooks";
+import { Link } from "../lib/router";
 import { SITE, waLink } from "../data/site";
 import { WaIcon } from "../components/WhatsAppButton";
 import { services } from "../data/services";
-import { Backdrop } from "../components/Backdrop";
 
 type Errors = Partial<Record<string, string>>;
 const REQUIRED: [string, string][] = [["name", "Your name"], ["projectType", "Type of work"], ["location", "Place"], ["message", "Message"]];
@@ -36,8 +36,7 @@ export default function Contact() {
 
   return (
     <main ref={ref} className="page-top">
-      <section className="section has-bd">
-        <Backdrop variant="waves" tone="dark" />
+      <section className="section">
         <div className="wrap contact">
           <div>
             <p className="eyebrow">Contact</p>
@@ -47,7 +46,12 @@ export default function Contact() {
               <li><span>Phone / WhatsApp</span><a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a></li>
               <li><span>Email</span><a className="mail" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
               <li><span>Instagram</span><a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">{SITE.instagramHandle}</a></li>
-              <li><span>Service locations</span><b>{SITE.locations.join(", ")}, {SITE.country}</b></li>
+              <li><span>Facebook</span><a href={SITE.facebookUrl} target="_blank" rel="noopener noreferrer">HAMI ESTUDIO on Facebook</a></li>
+              <li>
+                <span>Service locations</span>
+                <b>{SITE.contactLocations.join(" · ")}</b>
+                <em className="loc-links"><Link href="/architects-in-lahore">Architects in Lahore</Link> · <Link href="/architects-in-gujrat">Architects in Gujrat</Link></em>
+              </li>
             </ul>
             <div className="contact__btns" data-reveal>
               <a className="btn btn--wa" href={waLink()} target="_blank" rel="noopener noreferrer"><WaIcon size={18} /> CHAT ON WHATSAPP</a>

@@ -5,7 +5,6 @@ import { StudioMap } from "../components/StudioMap";
 import { ServiceShowcase } from "../components/ServiceShowcase";
 import { ProcessSection } from "../components/ProcessSection";
 import { Clients } from "../components/Clients";
-import { Backdrop } from "../components/Backdrop";
 import { Reviews } from "../components/Reviews";
 import { Link } from "../lib/router";
 import { useReveals } from "../lib/hooks";
@@ -29,8 +28,7 @@ export default function Home({ ready, fast }: { ready: boolean; fast: boolean })
     <main ref={ref}>
       <Hero ready={ready} fast={fast} />
 
-      <section id="studio-intro" className="section intro-sec has-bd">
-        <Backdrop variant="waves" tone="light" />
+      <section id="studio-intro" className="section intro-sec">
         <div className="wrap intro-sec__grid" data-depth>
           <div>
             <p className="eyebrow" data-reveal>The Studio</p>
@@ -111,7 +109,7 @@ export default function Home({ ready, fast }: { ready: boolean; fast: boolean })
               HAMI ESTUDIO is an architecture and interior design studio serving Lahore, Islamabad, Gujrat, Murree and Karachi. We design family homes and villas, workplaces and commercial buildings, and the interiors and landscapes that go with them.
             </p>
             <p data-reveal>
-              New to working with an architect? Start with our short guides: <Link href="/blog/what-does-an-architecture-firm-do">what an architecture firm does</Link>, <Link href="/blog/how-to-choose-an-architect-in-pakistan">how to choose an architect</Link> and <Link href="/blog/architectural-design-cost-in-pakistan">what affects design fees</Link>.
+              Looking for <Link href="/architects-in-lahore">architects in Lahore</Link> or <Link href="/architects-in-gujrat">architects in Gujrat</Link>? New to working with an architect? Start with our short guides: <Link href="/blog/what-does-an-architecture-firm-do">what an architecture firm does</Link>, <Link href="/blog/how-to-choose-an-architect-in-pakistan">how to choose an architect</Link> and <Link href="/blog/architectural-design-cost-in-pakistan">what affects design fees</Link>.
             </p>
             <div className="contact__btns" data-reveal>
               <Link href="/projects" className="btn btn--dark">EXPLORE OUR PROJECTS <Arrow /></Link>

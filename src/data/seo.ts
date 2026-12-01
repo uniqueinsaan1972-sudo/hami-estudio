@@ -9,6 +9,7 @@ import { SITE, PROCESS } from "./site";
 import { projects } from "./projects";
 import { services } from "./services";
 import { articles } from "./articles";
+import { areas } from "./areas";
 import { FAQS } from "./faq";
 import type { ImageAsset } from "./types";
 
@@ -44,7 +45,7 @@ const cities = () => [...SITE.locations];
 const cityNodes = () => cities().map((name) => ({ "@type": "City", name, containedInPlace: { "@type": "Country", name: "Pakistan" } }));
 const trim = (s: string, n = 158) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…");
 
-const ogFor = (kind: "project" | "service" | "article", slug: string, alt: string) => ({
+const ogFor = (kind: "project" | "service" | "article" | "area", slug: string, alt: string) => ({
   src: `/og/${kind}-${slug}.jpg`,
   alt,
   width: 1200,
@@ -57,6 +58,7 @@ export function ogSources(): { out: string; src: string }[] {
     ...projects.filter((p) => p.cover).map((p) => ({ out: `project-${p.slug}`, src: p.cover!.src })),
     ...services.filter((s) => s.image).map((s) => ({ out: `service-${s.slug}`, src: s.image!.src })),
     ...articles.map((a) => ({ out: `article-${a.slug}`, src: a.image.src })),
+    ...areas.map((a) => ({ out: `area-${a.slug}`, src: a.image.src })),
   ];
 }
 
@@ -101,7 +103,9 @@ const NAV_LINKS = [
   { href: "/projects", label: "Projects" },
   { href: "/services", label: "Services" },
   { href: "/studio", label: "Studio" },
-  { href: "/blog", label: "Blog" },
+  { href: "/blog", label: "Journal" },
+  { href: "/architects-in-lahore", label: "Architects in Lahore" },
+  { href: "/architects-in-gujrat", label: "Architects in Gujrat" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];
@@ -119,8 +123,8 @@ const shell = (inner: string) => `<div class="seo-static"><header><a href="/">HA
 function staticPages(): PageMeta[] {
   const crumbHome = { name: "Home", path: "/" };
   const home: PageMeta = (() => {
-    const title = "Architecture & Interior Design in Pakistan | HAMI ESTUDIO";
-    const description = "Architecture and interior design studio for homes, villas and commercial spaces in Lahore, Islamabad, Gujrat, Murree and Karachi. Timeless by design.";
+    const title = "Architecture & Interior Design in Lahore & Gujrat | HAMI ESTUDIO";
+    const description = "Architects and interior designers in Lahore and Gujrat: house design, villas and commercial architecture across Pakistan. Timeless by design.";
     return {
       path: "/",
       title,
@@ -147,7 +151,8 @@ function staticPages(): PageMeta[] {
 <h2>Services</h2>${list(services.map((s) => ({ href: `/services/${s.slug}`, label: s.title })))}
 <h2>Projects</h2>${list(projects.map((p) => ({ href: `/projects/${p.slug}`, label: `${p.name} — ${p.location}` })))}
 <h2>Our process</h2><ol>${PROCESS.map((p) => `<li><strong>${esc(p.title)}</strong>: ${esc(p.text)}</li>`).join("")}</ol>
-<h2>From the blog</h2>${list(articles.slice(0, 4).map((a) => ({ href: `/blog/${a.slug}`, label: a.title })))}
+<h2>Architects in Lahore and Gujrat</h2>${list(areas.map((a) => ({ href: `/${a.slug}`, label: a.h1 })))}
+<h2>From the journal</h2>${list(articles.slice(0, 4).map((a) => ({ href: `/blog/${a.slug}`, label: a.title })))}
 <p><a href="/contact">Start your project</a></p>`
       ),
     };
@@ -225,7 +230,7 @@ ${list(services.map((s) => ({ href: `/services/${s.slug}`, label: `${s.title} �
 <p>HAMI ESTUDIO is an architecture and interior design studio working across Pakistan. We design calm, resolved spaces that feel as relevant in decades as they do today.</p>
 <h2>Design philosophy</h2><p>Architecture should outlast fashion. We favour proportion, light and honest materials over ornament. Every project begins with listening: to the client, the site and the climate.</p>
 <h2>Founder</h2><p>Hammad Mir founded HAMI ESTUDIO and leads the studio as CEO &amp; Founder.</p>
-<h2>Team</h2><ul><li>Hammad Mir — CEO &amp; Founder</li><li>Mahin Ali Mir — Co-Founder</li></ul>
+<h2>Team</h2><ul><li>Hammad Mir — CEO &amp; Founder</li><li>Mahin Ali Mir — Co-Founder</li><li>Aneeza Mir — Business Development Executive</li></ul>
 <h2>Where we work</h2><p>${cities().join(", ")}.</p>`
       ),
     };
@@ -275,7 +280,7 @@ ${list(services.map((s) => ({ href: `/services/${s.slug}`, label: `${s.title} �
 
   const blog: PageMeta = (() => {
     const title = "Architecture & Interior Design Blog | HAMI ESTUDIO";
-    const description = "Practical guides on architecture, interior design, costs, process and climate-responsive homes in Pakistan, from the team at HAMI ESTUDIO.";
+    const description = "Spaces shaped with purpose: practical guides on architecture, interior design, costs, process and climate-responsive homes in Pakistan.";
     const bc = [crumbHome, { name: "Blog", path: "/blog" }];
     return {
       path: "/blog",
@@ -337,7 +342,7 @@ function servicePages(): PageMeta[] {
   return services.map((s) => {
     const path = `/services/${s.slug}`;
     const title = `${s.title} Services in Pakistan | HAMI ESTUDIO`;
-    const description = trim(`${s.short} Serving ${cities().slice(0, 3).join(", ")} and more.`);
+    const description = trim(`${s.short} Serving Lahore, Gujrat and clients across Pakistan.`);
     const bc = [{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: s.title, path }];
     const og = ogFor("service", s.slug, s.image?.alt ?? s.title);
     const related = projects.filter((p) => p.services?.includes(s.slug));
@@ -418,6 +423,51 @@ ${p.cover ? `<img src="${esc(p.cover.src)}" alt="${esc(p.cover.alt)}" width="${p
   });
 }
 
+function areaPages(): PageMeta[] {
+  return areas.map((a) => {
+    const path = `/${a.slug}`;
+    const bc = [{ name: "Home", path: "/" }, { name: a.h1, path }];
+    const og = ogFor("area", a.slug, a.image.alt);
+    return {
+      path,
+      title: a.title,
+      description: a.description,
+      ogImage: og,
+      ogType: "website",
+      breadcrumbs: bc,
+      jsonLd: [
+        webPage("WebPage", { path, title: a.title, description: a.description, image: og.src }),
+        {
+          "@type": "Service",
+          "@id": `${abs(path)}#service`,
+          name: `Architecture and interior design in ${a.city}`,
+          serviceType: "Architecture and interior design",
+          description: a.description,
+          url: abs(path),
+          provider: { "@id": ORG_ID },
+          areaServed: { "@type": "City", name: a.city, containedInPlace: { "@type": "Country", name: "Pakistan" } },
+        },
+        {
+          "@type": "FAQPage",
+          "@id": `${abs(path)}#faq`,
+          mainEntity: a.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        },
+        crumbsLd(bc),
+      ],
+      sitemapImages: [{ loc: abs(a.image.src), caption: a.image.alt, title: a.h1 }],
+      body: shell(
+        `<nav aria-label="Breadcrumb"><a href="/">Home</a> / ${esc(a.h1)}</nav>
+<h1>${esc(a.h1)}</h1><p><strong>${esc(a.lead)}</strong></p>
+${a.sections.map((s) => `<h2>${esc(s.h)}</h2>${s.p.map((x) => `<p>${esc(x)}</p>`).join("")}`).join("")}
+<h2>Areas we design in</h2><ul>${a.areas.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+<h2>Frequently asked questions</h2>${a.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}
+<p lang="ur" dir="rtl">${esc(a.urdu)}</p>
+<h2>Keep reading</h2>${list(a.related)}`
+      ),
+    };
+  });
+}
+
 function articlePages(): PageMeta[] {
   return articles.map((a) => {
     const path = `/blog/${a.slug}`;
@@ -479,7 +529,7 @@ ${a.faqs?.length ? `<h2>Common questions</h2>${a.faqs.map((f) => `<h3>${esc(f.q)
 let cache: PageMeta[] | null = null;
 
 export function allPages(): PageMeta[] {
-  if (!cache) cache = [...staticPages(), ...servicePages(), ...projectPages(), ...articlePages()];
+  if (!cache) cache = [...staticPages(), ...servicePages(), ...projectPages(), ...areaPages(), ...articlePages()];
   return cache;
 }
 

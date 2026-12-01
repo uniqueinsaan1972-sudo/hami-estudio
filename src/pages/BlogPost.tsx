@@ -6,9 +6,10 @@ import { ShareBar } from "../components/ShareBar";
 import { Arrow } from "../components/Hero";
 import { useReveals } from "../lib/hooks";
 import { getArticle } from "../data/articles";
+import { formatDate as fmt } from "../lib/format";
 import NotFound from "./NotFound";
 
-const fmt = (iso: string) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
 
 export default function BlogPost({ slug }: { slug: string }) {
   const ref = useRef<HTMLElement>(null);
@@ -23,9 +24,8 @@ export default function BlogPost({ slug }: { slug: string }) {
           <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Blog", href: "/blog" }, { name: a.title }]} />
           <p className="eyebrow">{a.category}</p>
           <h1 className="h1">{a.title}</h1>
-          <p className="blog-meta">
-            By HAMI ESTUDIO · Published <time dateTime={a.published}>{fmt(a.published)}</time>
-            {a.updated !== a.published && <> · Updated <time dateTime={a.updated}>{fmt(a.updated)}</time></>} · {a.readMinutes} min read
+          <p className="jmeta">
+            <time dateTime={a.published}>{fmt(a.published)}</time> • {a.category} • {a.readMinutes} min read
           </p>
           <figure className="prose__fig">
             <Picture image={a.image} priority sizes="(min-width: 900px) 760px, 100vw" />

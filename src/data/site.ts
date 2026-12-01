@@ -9,10 +9,14 @@ export const SITE = {
   whatsappNumber: "923457254660",
   instagramHandle: "@hami.estudio",
   instagramUrl: "https://www.instagram.com/hami.estudio",
+  facebookUrl: "https://www.facebook.com/share/1JPYtF948D/",
   locations: ["Lahore", "Islamabad", "Gujrat", "Murree", "Karachi"],
+  /** shown on the Contact page (client request: only these two) */
+  contactLocations: ["Gujrat", "Lahore"],
   country: "Pakistan",
   founder: "Hammad Mir",
   coFounder: "Mahin Ali Mir",
+  businessDevelopment: "Aneeza Mir",
 } as const;
 
 export const WA_MESSAGE =
@@ -26,7 +30,7 @@ export const NAV = [
   { label: "Projects", href: "/projects" },
   { label: "Services", href: "/services" },
   { label: "Studio", href: "/studio" },
-  { label: "Blog", href: "/blog" },
+  { label: "Journal", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;
 

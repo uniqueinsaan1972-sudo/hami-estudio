@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link } from "../lib/router";
 import { NAV, SITE } from "../data/site";
 import { Logo3D } from "./Logo3D";
+import "../styles/updates.css";
 
 const STATS = [
   { v: "100+", l: "Projects Delivered" },
@@ -45,6 +46,7 @@ export function Footer() {
           <div>
             <p className="fz__h">Social</p>
             <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href={SITE.facebookUrl} target="_blank" rel="noopener noreferrer">Facebook</a>
             <a href={`mailto:${SITE.email}`}>Email</a>
             <a href={`tel:${SITE.phoneTel}`}>Call</a>
           </div>
